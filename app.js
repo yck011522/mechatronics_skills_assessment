@@ -1,0 +1,94 @@
+
+'use strict';
+const BANK=[];
+let reportCSS="";
+const FORMAT_VERSION=2, KEY='mechatronics-skills-assessment-v1';
+const LEVELS=[['none','None'],['some','Some'],['extensive','Extensive']];
+let total=0;
+const ids=new Set();
+const skillIndex=new Map();
+const $=id=>document.getElementById(id);
+const dateToday=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fresh=()=>({schema:'mechatronics-skills-assessment',formatVersion:FORMAT_VERSION,name:'',date:'',answers:{},examples:Array.from({length:3},()=>({description:'',skillIds:[]})),additional:''});
+let state=fresh();
+function normalize(data){
+ if(!data||data.schema!==state.schema||!data.answers||typeof data.answers!=='object'||Array.isArray(data.answers))throw Error('Invalid assessment JSON.');
+ const next=fresh();next.name=typeof data.name==='string'?data.name:'';next.date=typeof data.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(data.date)?data.date:'';
+ for(const [id,value] of Object.entries(data.answers))if(/^[a-z]+-\d+$/.test(id)&&LEVELS.some(l=>l[0]===value))next.answers[id]=value;
+ next.examples=next.examples.map((_,i)=>{
+ const example=data.examples?.[i];
+ if(typeof example==='string')return {description:example,skillIds:[]};
+ return {description:typeof example?.description==='string'?example.description:'',skillIds:Array.isArray(example?.skillIds)?[...new Set(example.skillIds.filter(id=>typeof id==='string'&&/^[a-z]+-\d+$/.test(id)))]:[]};
+ });
+ next.additional=typeof data.additional==='string'?data.additional:'';
+ return next;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('status').textContent=''}catch{$('status').textContent='Browser storage unavailable. Download JSON to keep your work.'}}
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rows(section,report=false){return section.questions.map(q=>'<div class="question"><div>'+esc(q.text)+'</div><div class="choices" role="group" aria-label="'+esc(q.text)+'">'+LEVELS.map(([v,l])=>'<'+(report?'span':'label')+' class="choice '+(state.answers[q.id]===v?'selected '+v:'')+'">'+(report?'':'<input type="radio" name="'+q.id+'" value="'+v+'" '+(state.answers[q.id]===v?'checked':'')+'>')+l+'</'+(report?'span':'label')+'>').join('')+'</div></div>').join('')}
+function counts(section){return ['extensive','some','none','unanswered'].map(v=>section.questions.filter(q=>(state.answers[q.id]||'unanswered')===v).length)}
+function summary(){return '<div class="legend">'+[['extensive','Extensive'],['some','Some'],['none','None'],['unanswered','Unanswered']].map(([v,l])=>'<span><i class="swatch '+v+'"></i>'+l+'</span>').join('')+'</div>'+BANK.map(s=>{const c=counts(s);return '<div class="summary-row"><div class="summary-label"><strong>'+esc(s.title)+'</strong><small>'+c[0]+' extensive · '+c[1]+' some · '+c[2]+' none · '+c[3]+' unanswered</small></div><div class="bar" role="img" aria-label="'+c.join(', ')+'">'+c.map((n,i)=>'<span class="swatch '+['extensive','some','none','unanswered'][i]+'" style="width:'+n/s.questions.length*100+'%"></span>').join('')+'</div></div>'}).join('')}
+function refresh(){const n=[...ids].filter(id=>state.answers[id]).length;$('count').textContent=n+' of '+total+' skills answered';$('progress').style.width=n/total*100+'%';BANK.forEach(s=>{$('count-'+s.id).textContent=(s.questions.length-counts(s)[3])+' / '+s.questions.length});$('summary').innerHTML=summary()}
+function orderedSkills(example){
+ return [...example.skillIds].sort((a,b)=>(skillIndex.get(a)?.order??Infinity)-(skillIndex.get(b)?.order??Infinity)||a.localeCompare(b));
+}
+function chips(example,i,report=false){
+ return orderedSkills(example).map(id=>{
+ const skill=skillIndex.get(id);
+ const label=skill?'<strong>'+esc(skill.category)+':</strong> '+esc(skill.text):esc(id);
+ return '<span class="chip">'+label+(report?'':'<button type="button" data-example="'+i+'" data-remove="'+esc(id)+'" aria-label="Remove '+esc(skill?.text||id)+'">×</button>')+'</span>';
+ }).join('');
+}
+function options(example){
+ return '<option value="">Select a related skill…</option>'+BANK.map(s=>'<optgroup label="'+esc(s.title)+'">'+s.questions.map(q=>'<option value="'+esc(q.id)+'" '+(example.skillIds.includes(q.id)?'disabled':'')+'>'+esc(q.text)+'</option>').join('')+'</optgroup>').join('');
+}
+function exampleFields(example,i){
+ return '<div class="project-example"><h3>Example '+(i+1)+' (optional)</h3><label for="skill-'+i+'">Related skills (optional)</label><select class="skill-select" id="skill-'+i+'">'+options(example)+'</select><div class="chips" id="chips-'+i+'">'+chips(example,i)+'</div><label for="example-'+i+'">Project description and supporting evidence (optional)</label><textarea id="example-'+i+'" placeholder="Project, personal contribution and evidence">'+esc(example.description)+'</textarea></div>';
+}
+function updateSkills(i){
+ $('skill-'+i).innerHTML=options(state.examples[i]);
+ $('chips-'+i).innerHTML=chips(state.examples[i],i);
+ save();
+}
+function render(){const open=new Set([...document.querySelectorAll('details[open]')].map(d=>d.id));$('name').value=state.name;$('date').value=state.date;$('additional').value=state.additional;$('questions').innerHTML=BANK.map((s,i)=>'<details id="'+s.id+'" '+(open.has(s.id)||(!open.size&&i===0)?'open':'')+'><summary>'+ (i+1)+'. '+esc(s.title)+' <span id="count-'+s.id+'"></span></summary>'+rows(s)+'</details>').join('');$('notes').innerHTML=state.examples.map(exampleFields).join('');refresh()}
+$('questions').addEventListener('change',e=>{if(e.target.type!=='radio'||!ids.has(e.target.name))return;state.answers[e.target.name]=e.target.value;const group=e.target.closest('.choices');group.querySelectorAll('.choice').forEach(l=>{l.className='choice'+(l.firstElementChild.checked?' selected '+l.firstElementChild.value:'')});refresh();save()});
+for(const key of ['name','date','additional'])$(key).addEventListener('input',e=>{state[key]=e.target.value;save()});
+$('notes').addEventListener('input',e=>{if(!e.target.id.startsWith('example-'))return;const i=Number(e.target.id.split('-')[1]);if(i>=0&&i<3){state.examples[i].description=e.target.value;save()}});
+$('expand').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+$('collapse').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const next=normalize(JSON.parse(await f.text()));if((state.name||Object.keys(state.answers).length||state.examples.some(x=>x.description||x.skillIds.length)||state.additional)&&!confirm('Replace the current assessment with the imported file? Download your current JSON first if you need it.'))return;state=next;render();save();$('status').textContent=''}catch(err){$('status').textContent='Import failed: '+err.message}finally{e.target.value=''}};
+function download(content,extension,mime){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=(state.name.trim().replace(/[^\p{L}\p{N}_-]+/gu,'_')||'assessment')+'_'+(state.date||dateToday())+'.'+extension;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('json').onclick=()=>download(JSON.stringify(state,null,2),'json','application/json');
+$('html').onclick=()=>{const n=[...ids].filter(id=>state.answers[id]).length;const body='<header><h1>Mechatronics Skills Self-Assessment</h1><p>'+esc(state.name||'Unnamed applicant')+' · '+esc(state.date||'Date unspecified')+'</p></header><h2>1. Skills and experience</h2>'+document.querySelector('.definitions').outerHTML+'<p>'+n+' of '+total+' skills answered</p>'+BANK.map((s,i)=>'<div class="panel"><h3>'+(i+1)+'. '+esc(s.title)+'</h3>'+rows(s,true)+'</div>').join('')+'<h2>2. Summary of experience</h2><section>'+summary()+'</section><h2>3. Selected project experience</h2><section>'+state.examples.map((v,i)=>'<div class="project-example"><h3>Example '+(i+1)+'</h3><div class="chips">'+chips(v,i,true)+'</div><p class="example">'+esc(v.description||'—')+'</p></div>').join('')+'<h3>Additional information</h3><p class="example">'+esc(state.additional||'—')+'</p></section>';download('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mechatronics Skills Assessment Report</title><style>'+reportCSS+'</style></head><body><main class="report">'+body+'</main></body></html>','html','text/html')};
+$('notes').addEventListener('change',e=>{
+ if(!e.target.id.startsWith('skill-'))return;
+ const i=Number(e.target.id.split('-')[1]),id=e.target.value;
+ if(ids.has(id)&&!state.examples[i].skillIds.includes(id)){state.examples[i].skillIds.push(id);updateSkills(i)}
+});
+$('notes').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-remove]');
+ if(!button)return;
+ const i=Number(button.dataset.example);
+ state.examples[i].skillIds=state.examples[i].skillIds.filter(id=>id!==button.dataset.remove);
+ updateSkills(i);$('skill-'+i).focus();
+});
+async function init(){
+ for(const id of ['name','date','additional','import','json','html'])$(id).disabled=true;
+ try{
+ const [bankResponse,cssResponse]=await Promise.all([fetch('questions.json'),fetch('styles.css')]);
+ if(!bankResponse.ok||!cssResponse.ok)throw Error('Unable to load assessment files.');
+ const all=await bankResponse.json();reportCSS=await cssResponse.text();
+ for(const section of all){
+  for(const q of section.questions){skillIndex.set(q.id,{category:section.title,text:q.text,order:skillIndex.size})}
+  const questions=section.questions.filter(q=>q.active!==false);
+  if(questions.length)BANK.push({...section,questions});
+ }
+ for(const section of BANK)for(const q of section.questions)ids.add(q.id);
+ total=ids.size;
+ try{const stored=localStorage.getItem(KEY);if(stored)state=normalize(JSON.parse(stored))}catch{$('status').textContent='Local assessment could not be restored. You can import a JSON backup.'}
+ render();$('questions').setAttribute('aria-busy','false');
+ for(const id of ['name','date','additional','import','json','html'])$(id).disabled=false;
+ }catch(err){$('status').textContent=err.message;$('questions').textContent='The assessment could not be loaded. Reload the page to try again.';for(const id of ['import','json','html'])$(id).disabled=true}
+}
+init();

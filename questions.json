@@ -1,0 +1,854 @@
+[
+  {
+    "id": "cad",
+    "title": "Mechanical design and CAD",
+    "questions": [
+      {
+        "id": "cad-01",
+        "text": "Create 3D models of mechanical parts"
+      },
+      {
+        "id": "cad-02",
+        "text": "Use parametric or feature-based CAD"
+      },
+      {
+        "id": "cad-03",
+        "text": "Create mechanical assemblies in CAD"
+      },
+      {
+        "id": "cad-04",
+        "text": "Produce dimensioned engineering drawings"
+      },
+      {
+        "id": "cad-05",
+        "text": "Specify manufacturing tolerances and fits"
+      },
+      {
+        "id": "cad-06",
+        "text": "Design mechanisms with moving parts"
+      },
+      {
+        "id": "cad-07",
+        "text": "Design using bearings, shafts and bushings"
+      },
+      {
+        "id": "cad-08",
+        "text": "Design using gears, belts and pulleys"
+      },
+      {
+        "id": "cad-09",
+        "text": "Design linear motion mechanisms"
+      },
+      {
+        "id": "cad-10",
+        "text": "Design motor-driven mechanisms"
+      },
+      {
+        "id": "cad-11",
+        "text": "Calculate forces and torque requirements"
+      },
+      {
+        "id": "cad-12",
+        "text": "Select standard mechanical components"
+      },
+      {
+        "id": "cad-13",
+        "text": "Design jigs and fixtures"
+      }
+    ]
+  },
+  {
+    "id": "additive",
+    "title": "Additive manufacturing",
+    "questions": [
+      {
+        "id": "additive-01",
+        "text": "Create 3D models specifically for 3D printing"
+      },
+      {
+        "id": "additive-02",
+        "text": "Slice models for FDM printing"
+      },
+      {
+        "id": "additive-03",
+        "text": "Operate FDM 3D printers"
+      },
+      {
+        "id": "additive-04",
+        "text": "Tune infill, wall thickness and layer height"
+      },
+      {
+        "id": "additive-05",
+        "text": "Configure custom supports and bridging settings"
+      },
+      {
+        "id": "additive-06",
+        "text": "Troubleshoot failed 3D prints"
+      },
+      {
+        "id": "additive-07",
+        "text": "Print with engineering materials such as ABS, PETG or nylon"
+      },
+      {
+        "id": "additive-08",
+        "text": "Design parts with threaded inserts"
+      },
+      {
+        "id": "additive-09",
+        "text": "Design printed parts for mechanical loading"
+      },
+      {
+        "id": "additive-10",
+        "text": "Operate resin-based 3D printers"
+      },
+      {
+        "id": "additive-11",
+        "text": "Operate powder-based 3D printers such as SLS"
+      },
+      {
+        "id": "additive-12",
+        "text": "Use commercial SLS or MJF printing services"
+      },
+      {
+        "id": "additive-13",
+        "text": "Disassemble and reassemble a 3D printer for repair or maintenance"
+      },
+      {
+        "id": "additive-14",
+        "text": "Build a 3D printer"
+      },
+      {
+        "id": "additive-15",
+        "text": "Modify the mechanical design of an existing 3D printer"
+      }
+    ]
+  },
+  {
+    "id": "metal",
+    "title": "Metal fabrication and machining",
+    "questions": [
+      {
+        "id": "metal-01",
+        "text": "Design aluminium parts for fabrication"
+      },
+      {
+        "id": "metal-02",
+        "text": "Fabricate aluminium parts yourself"
+      },
+      {
+        "id": "metal-03",
+        "text": "Prepare aluminium fabrication drawings for suppliers"
+      },
+      {
+        "id": "metal-04",
+        "text": "Design stainless steel parts for fabrication"
+      },
+      {
+        "id": "metal-05",
+        "text": "Fabricate stainless steel parts yourself"
+      },
+      {
+        "id": "metal-06",
+        "text": "Prepare stainless steel fabrication drawings for suppliers"
+      },
+      {
+        "id": "metal-07",
+        "text": "Design and fabricate copper or brass parts"
+      },
+      {
+        "id": "metal-08",
+        "text": "Design sheet metal parts for bending"
+      },
+      {
+        "id": "metal-09",
+        "text": "Operate a manual milling machine"
+      },
+      {
+        "id": "metal-10",
+        "text": "Operate a lathe"
+      },
+      {
+        "id": "metal-11",
+        "text": "Operate a CNC milling machine"
+      },
+      {
+        "id": "metal-12",
+        "text": "Drill, tap and countersink metal parts"
+      },
+      {
+        "id": "metal-13",
+        "text": "Perform metal welding or brazing"
+      },
+      {
+        "id": "metal-14",
+        "text": "Prepare CAD/CAM files for outsourced CNC machining"
+      },
+      {
+        "id": "metal-15",
+        "text": "Inspect fabricated parts against engineering drawings"
+      },
+      {
+        "id": "metal-16",
+        "text": "Discuss and negotiate manufacturing methods with external fabricators"
+      }
+    ]
+  },
+  {
+    "id": "fabrication",
+    "title": "Other fabrication processes",
+    "questions": [
+      {
+        "id": "fabrication-01",
+        "text": "Prepare files for laser cutting"
+      },
+      {
+        "id": "fabrication-02",
+        "text": "Operate a laser cutter"
+      },
+      {
+        "id": "fabrication-03",
+        "text": "Design and fabricate acrylic parts"
+      },
+      {
+        "id": "fabrication-04",
+        "text": "Design and fabricate wooden parts"
+      },
+      {
+        "id": "fabrication-05",
+        "text": "Operate woodworking machines"
+      },
+      {
+        "id": "fabrication-06",
+        "text": "Operate a CNC router"
+      },
+      {
+        "id": "fabrication-07",
+        "text": "Use adhesives for structural or mechanical assembly"
+      },
+      {
+        "id": "fabrication-08",
+        "text": "Fabricate parts through moulding or casting"
+      },
+      {
+        "id": "fabrication-09",
+        "text": "Assemble mechanical systems from fabricated parts"
+      },
+      {
+        "id": "fabrication-10",
+        "text": "Use callipers, micrometers and dial indicators"
+      }
+    ]
+  },
+  {
+    "id": "electronics",
+    "title": "Electronics and electrical systems",
+    "questions": [
+      {
+        "id": "electronics-01",
+        "text": "Read electrical circuit diagrams"
+      },
+      {
+        "id": "electronics-02",
+        "text": "Produce electrical circuit diagrams"
+      },
+      {
+        "id": "electronics-03",
+        "text": "Build circuits on breadboards"
+      },
+      {
+        "id": "electronics-04",
+        "text": "Solder through-hole components"
+      },
+      {
+        "id": "electronics-05",
+        "text": "Solder surface-mount components"
+      },
+      {
+        "id": "electronics-06",
+        "text": "Design printed circuit boards"
+      },
+      {
+        "id": "electronics-07",
+        "text": "Order custom PCBs from manufacturers"
+      },
+      {
+        "id": "electronics-08",
+        "text": "Assemble and test custom PCBs"
+      },
+      {
+        "id": "electronics-09",
+        "text": "Design electrical wiring harnesses"
+      },
+      {
+        "id": "electronics-10",
+        "text": "Crimp connectors and terminals"
+      },
+      {
+        "id": "electronics-11",
+        "text": "Select power supplies and voltage regulators"
+      },
+      {
+        "id": "electronics-12",
+        "text": "Calculate electrical power and current requirements"
+      },
+      {
+        "id": "electronics-13",
+        "text": "Integrate batteries and charging circuits"
+      },
+      {
+        "id": "electronics-14",
+        "text": "Use a multimeter for troubleshooting"
+      },
+      {
+        "id": "electronics-15",
+        "text": "Use an oscilloscope"
+      },
+      {
+        "id": "electronics-16",
+        "text": "Use a logic analyser"
+      },
+      {
+        "id": "electronics-17",
+        "text": "Design electrical enclosures and control panels"
+      }
+    ]
+  },
+  {
+    "id": "sensors",
+    "title": "Actuators, sensors and instrumentation",
+    "questions": [
+      {
+        "id": "sensors-01",
+        "text": "Use brushed DC motors"
+      },
+      {
+        "id": "sensors-02",
+        "text": "Use brushless DC motors"
+      },
+      {
+        "id": "sensors-03",
+        "text": "Use stepper motors"
+      },
+      {
+        "id": "sensors-04",
+        "text": "Use servo motors"
+      },
+      {
+        "id": "sensors-05",
+        "text": "Select motor drivers"
+      },
+      {
+        "id": "sensors-06",
+        "text": "Use rotary encoders"
+      },
+      {
+        "id": "sensors-07",
+        "text": "Use limit switches and proximity sensors"
+      },
+      {
+        "id": "sensors-08",
+        "text": "Use force sensors or load cells"
+      },
+      {
+        "id": "sensors-09",
+        "text": "Use torque sensors"
+      },
+      {
+        "id": "sensors-10",
+        "text": "Use current sensing to estimate motor load"
+      },
+      {
+        "id": "sensors-11",
+        "text": "Use distance or ToF sensors"
+      },
+      {
+        "id": "sensors-12",
+        "text": "Use cameras for machine vision"
+      },
+      {
+        "id": "sensors-13",
+        "text": "Use pneumatic actuators"
+      },
+      {
+        "id": "sensors-14",
+        "text": "Use vacuum suction systems"
+      },
+      {
+        "id": "sensors-15",
+        "text": "Calibrate sensors and measurement devices"
+      }
+    ]
+  },
+  {
+    "id": "embedded",
+    "title": "Embedded systems and control",
+    "questions": [
+      {
+        "id": "embedded-01",
+        "text": "Program Arduino-compatible microcontrollers"
+      },
+      {
+        "id": "embedded-02",
+        "text": "Program ESP32 microcontrollers"
+      },
+      {
+        "id": "embedded-03",
+        "text": "Program STM32 or other microcontrollers"
+      },
+      {
+        "id": "embedded-04",
+        "text": "Use Raspberry Pi or similar single-board computers"
+      },
+      {
+        "id": "embedded-05",
+        "text": "Implement PWM motor control"
+      },
+      {
+        "id": "embedded-06",
+        "text": "Implement closed-loop position control"
+      },
+      {
+        "id": "embedded-07",
+        "text": "Implement closed-loop speed control"
+      },
+      {
+        "id": "embedded-08",
+        "text": "Implement force or torque control"
+      },
+      {
+        "id": "embedded-09",
+        "text": "Implement PID controllers"
+      },
+      {
+        "id": "embedded-10",
+        "text": "Use hardware interrupts and timers"
+      },
+      {
+        "id": "embedded-11",
+        "text": "Implement state machines"
+      },
+      {
+        "id": "embedded-12",
+        "text": "Implement non-blocking firmware"
+      },
+      {
+        "id": "embedded-13",
+        "text": "Use UART communication"
+      },
+      {
+        "id": "embedded-14",
+        "text": "Use I²C communication"
+      },
+      {
+        "id": "embedded-15",
+        "text": "Use SPI communication"
+      },
+      {
+        "id": "embedded-16",
+        "text": "Use RS-485 or Modbus communication"
+      },
+      {
+        "id": "embedded-17",
+        "text": "Use CAN bus communication"
+      },
+      {
+        "id": "embedded-18",
+        "text": "Use Bluetooth communication"
+      },
+      {
+        "id": "embedded-19",
+        "text": "Use Wi-Fi or network communication"
+      },
+      {
+        "id": "embedded-20",
+        "text": "Debug timing and communication problems"
+      }
+    ]
+  },
+  {
+    "id": "software",
+    "title": "Software development",
+    "questions": [
+      {
+        "id": "software-01",
+        "text": "Write Python programs"
+      },
+      {
+        "id": "software-02",
+        "text": "Write C or C++ programs"
+      },
+      {
+        "id": "software-03",
+        "text": "Write C# programs"
+      },
+      {
+        "id": "software-04",
+        "text": "Write JavaScript or TypeScript programs"
+      },
+      {
+        "id": "software-05",
+        "text": "Develop desktop applications"
+      },
+      {
+        "id": "software-06",
+        "text": "Develop web applications"
+      },
+      {
+        "id": "software-07",
+        "text": "Develop graphical user interfaces"
+      },
+      {
+        "id": "software-08",
+        "text": "Communicate with hardware through serial ports"
+      },
+      {
+        "id": "software-09",
+        "text": "Develop networked applications using TCP or UDP"
+      },
+      {
+        "id": "software-10",
+        "text": "Develop software that controls multiple devices concurrently"
+      },
+      {
+        "id": "software-11",
+        "text": "Use multithreading or asynchronous programming"
+      },
+      {
+        "id": "software-12",
+        "text": "Use Git for version control"
+      },
+      {
+        "id": "software-13",
+        "text": "Use GitHub for collaborative development"
+      },
+      {
+        "id": "software-14",
+        "text": "Write automated software tests"
+      },
+      {
+        "id": "software-15",
+        "text": "Use AI-assisted coding tools"
+      },
+      {
+        "id": "software-16",
+        "text": "Review and debug software written by other people"
+      }
+    ]
+  },
+  {
+    "id": "geometry",
+    "title": "Computational design and geometry",
+    "questions": [
+      {
+        "id": "geometry-01",
+        "text": "Use Rhino for 3D modelling"
+      },
+      {
+        "id": "geometry-02",
+        "text": "Use Grasshopper for parametric modelling"
+      },
+      {
+        "id": "geometry-03",
+        "text": "Write custom Rhino or Grasshopper scripts"
+      },
+      {
+        "id": "geometry-04",
+        "text": "Work with meshes, curves and surfaces programmatically"
+      },
+      {
+        "id": "geometry-05",
+        "text": "Perform geometric intersections and Boolean operations"
+      },
+      {
+        "id": "geometry-06",
+        "text": "Work with coordinate transformations"
+      },
+      {
+        "id": "geometry-07",
+        "text": "Work with point cloud data"
+      },
+      {
+        "id": "geometry-08",
+        "text": "Process 3D scanning data"
+      },
+      {
+        "id": "geometry-09",
+        "text": "Use computer vision for geometric measurements"
+      },
+      {
+        "id": "geometry-10",
+        "text": "Generate toolpaths algorithmically"
+      },
+      {
+        "id": "geometry-11",
+        "text": "Generate or modify G-code"
+      },
+      {
+        "id": "geometry-12",
+        "text": "Develop custom CAD/CAM workflows"
+      }
+    ]
+  },
+  {
+    "id": "robotics",
+    "title": "Robotics",
+    "questions": [
+      {
+        "id": "robotics-01",
+        "text": "Operate an industrial robot arm"
+      },
+      {
+        "id": "robotics-02",
+        "text": "Program a Universal Robots arm"
+      },
+      {
+        "id": "robotics-03",
+        "text": "Program other industrial robot brands"
+      },
+      {
+        "id": "robotics-04",
+        "text": "Configure robot tool centre points and payloads"
+      },
+      {
+        "id": "robotics-05",
+        "text": "Program robots through external software"
+      },
+      {
+        "id": "robotics-06",
+        "text": "Design and integrate robotic end effectors"
+      },
+      {
+        "id": "robotics-07",
+        "text": "Integrate sensors and external actuators with robots"
+      },
+      {
+        "id": "robotics-08",
+        "text": "Use Cartesian and joint-space motion commands"
+      },
+      {
+        "id": "robotics-09",
+        "text": "Use robot force-control functions"
+      },
+      {
+        "id": "robotics-10",
+        "text": "Use robot simulation software"
+      },
+      {
+        "id": "robotics-11",
+        "text": "Implement collision detection"
+      },
+      {
+        "id": "robotics-12",
+        "text": "Implement robot motion planning"
+      },
+      {
+        "id": "robotics-13",
+        "text": "Coordinate multiple robots or robotic devices"
+      }
+    ]
+  },
+  {
+    "id": "integration",
+    "title": "System design, integration and testing",
+    "questions": [
+      {
+        "id": "integration-01",
+        "text": "Design a complete mechatronic system from scratch"
+      },
+      {
+        "id": "integration-02",
+        "text": "Define interfaces between hardware and software"
+      },
+      {
+        "id": "integration-03",
+        "text": "Select and source compatible hardware components"
+      },
+      {
+        "id": "integration-04",
+        "text": "Integrate mechanical, electrical and software subsystems"
+      },
+      {
+        "id": "integration-05",
+        "text": "Design experimental test rigs"
+      },
+      {
+        "id": "integration-06",
+        "text": "Diagnose intermittent hardware or software failures"
+      },
+      {
+        "id": "integration-07",
+        "text": "Implement automated fault detection and recovery"
+      },
+      {
+        "id": "integration-08",
+        "text": "Implement machine safety interlocks"
+      },
+      {
+        "id": "integration-09",
+        "text": "Commission a complete working machine"
+      },
+      {
+        "id": "integration-10",
+        "text": "Produce technical documentation and assembly instructions"
+      },
+      {
+        "id": "integration-11",
+        "text": "Coordinate with external component suppliers and fabricators"
+      }
+    ]
+  },
+  {
+    "id": "interaction",
+    "title": "Interaction and visual design",
+    "questions": [
+      {
+        "id": "interaction-01",
+        "text": "Design physical input devices and control panels"
+      },
+      {
+        "id": "interaction-02",
+        "text": "Design operator interfaces for machines"
+      },
+      {
+        "id": "interaction-03",
+        "text": "Design interactive systems with real-time feedback"
+      },
+      {
+        "id": "interaction-04",
+        "text": "Develop interactive applications using game engines"
+      },
+      {
+        "id": "interaction-05",
+        "text": "Create 2D graphics or interface assets"
+      },
+      {
+        "id": "interaction-06",
+        "text": "Produce technical diagrams and illustrations"
+      },
+      {
+        "id": "interaction-07",
+        "text": "Produce 3D visualisations or animations"
+      },
+      {
+        "id": "interaction-08",
+        "text": "Produce project documentation videos"
+      }
+    ]
+  },
+  {
+    "id": "lab",
+    "title": "Laboratory management and equipment",
+    "questions": [
+      {
+        "id": "lab-01",
+        "text": "Manage an inventory of laboratory components and spare parts"
+      },
+      {
+        "id": "lab-02",
+        "text": "Organise and label electronic and mechanical components"
+      },
+      {
+        "id": "lab-03",
+        "text": "Select and purchase equipment for an electronics workbench"
+      },
+      {
+        "id": "lab-04",
+        "text": "Select and purchase equipment for a mechanical assembly workbench"
+      },
+      {
+        "id": "lab-05",
+        "text": "Set up and maintain a tool cart containing more than 100 tools"
+      },
+      {
+        "id": "lab-06",
+        "text": "Plan the layout of a single-table laboratory workspace"
+      },
+      {
+        "id": "lab-07",
+        "text": "Plan the layout of a laboratory accommodating three or more people"
+      },
+      {
+        "id": "lab-08",
+        "text": "Maintain and repair laboratory equipment"
+      },
+      {
+        "id": "lab-09",
+        "text": "Develop operating procedures for shared laboratory equipment"
+      }
+    ]
+  },
+  {
+    "id": "experiment",
+    "title": "Experimental design and performance characterisation",
+    "questions": [
+      {
+        "id": "experiment-01",
+        "text": "Design experiments to evaluate a mechanical component"
+      },
+      {
+        "id": "experiment-02",
+        "text": "Design experiments to evaluate a robotic end effector"
+      },
+      {
+        "id": "experiment-03",
+        "text": "Design experiments to evaluate an entire mechatronic system"
+      },
+      {
+        "id": "experiment-04",
+        "text": "Define quantitative performance metrics for a system"
+      },
+      {
+        "id": "experiment-05",
+        "text": "Design experimental procedures to measure performance"
+      },
+      {
+        "id": "experiment-06",
+        "text": "Calibrate equipment, measuring instruments or experimental setups"
+      },
+      {
+        "id": "experiment-07",
+        "text": "Develop software for automated experimental data collection"
+      },
+      {
+        "id": "experiment-08",
+        "text": "Characterise the accuracy and repeatability of a mechanism"
+      },
+      {
+        "id": "experiment-09",
+        "text": "Characterise the force or torque output of a mechanism"
+      },
+      {
+        "id": "experiment-10",
+        "text": "Characterise the speed and cycle time of a system"
+      },
+      {
+        "id": "experiment-11",
+        "text": "Characterise the reliability and failure rate of a system"
+      },
+      {
+        "id": "experiment-12",
+        "text": "Conduct experiments to determine failure modes and failure limits"
+      },
+      {
+        "id": "experiment-13",
+        "text": "Perform statistical analysis of experimental data"
+      },
+      {
+        "id": "experiment-14",
+        "text": "Produce graphs and figures from experimental data"
+      },
+      {
+        "id": "experiment-15",
+        "text": "Draw conclusions from quantitative experimental results"
+      },
+      {
+        "id": "experiment-16",
+        "text": "Produce experimental reports documenting variables, methods, data and conclusions"
+      },
+      {
+        "id": "experiment-17",
+        "text": "Use experimental findings to inform subsequent design iterations"
+      }
+    ]
+  }
+]
